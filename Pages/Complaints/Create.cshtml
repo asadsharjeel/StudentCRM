@@ -1,0 +1,42 @@
+@page
+@model StudentCRM.Pages.Complaints.CreateModel
+@{
+    ViewData["Title"] = "Add Complaint";
+}
+
+<h2>Add New Complaint</h2>
+
+<form method="post">
+    <div class="mb-3">
+        <label class="form-label">Student</label>
+        <select asp-for="StudentId" class="form-control">
+            @foreach (var student in Model.Students)
+            {
+                <option value="@student.StudentId">@student.FullName</option>
+            }
+        </select>
+    </div>
+    <div class="mb-3">
+        <label class="form-label">Category</label>
+        <select asp-for="CategoryId" class="form-control">
+            @foreach (var category in Model.Categories)
+            {
+                <option value="@category.CategoryId">@category.CategoryName</option>
+            }
+        </select>
+    </div>
+    <div class="mb-3">
+        <label class="form-label">Description</label>
+        <textarea asp-for="Description" class="form-control" rows="4" required></textarea>
+    </div>
+    <div class="mb-3">
+        <label class="form-label">Status</label>
+        <select asp-for="Status" class="form-control">
+            <option value="Pending">Pending</option>
+            <option value="InProgress">In Progress</option>
+            <option value="Resolved">Resolved</option>
+        </select>
+    </div>
+    <button type="submit" class="btn btn-success">Save Complaint</button>
+    <a asp-page="Index" class="btn btn-secondary">Cancel</a>
+</form>

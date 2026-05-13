@@ -1,0 +1,35 @@
+@page
+@model StudentCRM.Pages.Students.IndexModel
+@{
+    ViewData["Title"] = "Students";
+}
+
+<h2>Students List</h2>
+<a asp-page="Create" class="btn btn-primary mb-3">+ Add New Student</a>
+
+<table class="table table-bordered table-striped">
+    <thead class="table-dark">
+        <tr>
+            <th>ID</th>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Department</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var student in Model.Students)
+        {
+            <tr>
+                <td>@student.StudentId</td>
+                <td>@student.FullName</td>
+                <td>@student.Email</td>
+                <td>@student.DepartmentName</td>
+                <td>
+                    <a asp-page="Edit" asp-route-id="@student.StudentId" class="btn btn-warning btn-sm">Edit</a>
+                    <a asp-page="Delete" asp-route-id="@student.StudentId" class="btn btn-danger btn-sm">Delete</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

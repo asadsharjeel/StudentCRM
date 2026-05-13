@@ -1,0 +1,39 @@
+@page
+@model StudentCRM.Pages.Complaints.IndexModel
+@{
+    ViewData["Title"] = "Complaints";
+}
+
+<h2>Complaints List</h2>
+<a asp-page="Create" class="btn btn-primary mb-3">+ Add New Complaint</a>
+
+<table class="table table-bordered table-striped">
+    <thead class="table-dark">
+        <tr>
+            <th>ID</th>
+            <th>Student</th>
+            <th>Category</th>
+            <th>Description</th>
+            <th>Status</th>
+            <th>Date</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var complaint in Model.Complaints)
+        {
+            <tr>
+                <td>@complaint.ComplaintId</td>
+                <td>@complaint.StudentName</td>
+                <td>@complaint.CategoryName</td>
+                <td>@complaint.Description</td>
+                <td>@complaint.Status</td>
+                <td>@complaint.CreatedAt.ToShortDateString()</td>
+                <td>
+                    <a asp-page="Edit" asp-route-id="@complaint.ComplaintId" class="btn btn-warning btn-sm">Edit</a>
+                    <a asp-page="Delete" asp-route-id="@complaint.ComplaintId" class="btn btn-danger btn-sm">Delete</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
